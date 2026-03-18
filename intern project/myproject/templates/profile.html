@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile - MedBook{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <!-- Sidebar -->
+    <div class="profile-sidebar">
+        <div class="profile-avatar">
+            {{ user.username|make_list|first|upper }}
+        </div>
+        <h2 class="profile-name">{% if user.first_name %}{{ user.first_name }} {{ user.last_name }}{% else %}{{
+            user.username }}{% endif %}</h2>
+        <div class="profile-role">Patient Profile</div>
+
+        <ul class="profile-menu">
+            <li><a href="{% url 'profile' %}" class="active">Profile Settings</a></li>
+            <li><a href="{% url 'my_appointments' %}">My Appointments</a></li>
+            <li><a href="{% url 'logout' %}" style="color: var(--danger-color);">Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="profile-content">
+        <div class="profile-header">
+            <h2>Personal Information</h2>
+            <p style="color: var(--text-light); margin-top: 0.5rem;">Manage your account details and preferences</p>
+        </div>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert {% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="form-group">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-main);">{{
+                    field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <small style="color: var(--danger-color); display: block; margin-top: 0.25rem;">{{ field.errors.0
+                    }}</small>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary" style="margin-top: 1rem; padding: 0.8rem 2rem;">Save
+                Changes</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

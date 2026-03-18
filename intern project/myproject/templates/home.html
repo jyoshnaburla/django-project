@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+
+{% block title %}MedBook - Find your Doctor{% endblock %}
+
+{% block content %}
+{% load static %}
+<!-- Note: We are overriding the main container structure slightly for the hero section -->
+</div> <!-- Closing main-content momentarily to allow full width hero -->
+
+<div class="hero-section"
+    style="background-image: url('{% static 'images/home.webp' %}'); background-size: cover; background-repeat: no-repeat; background-position: center;">
+    <h1 class="hero-title">Find and Book the Best Doctors</h1>
+    <p class="hero-subtitle">Book appointments with top specialists in your city.</p>
+
+    <div class="search-box-home">
+        <form action="{% url 'doctor_list' %}" method="get"
+            style="display: flex; gap: 1rem; width: 100%; margin:0; flex-wrap: wrap; justify-content: center;">
+            <input type="text" name="q" placeholder="Search doctors, clinics, hospitals, etc."
+                value="{{ request.GET.q|default:'' }}">
+            <select name="specialization">
+                <option value="">Select Specialization</option>
+                <!-- Ideally this should be populated dynamically, but keeping it simple for home or passed via context -->
+                <option value="Cardiologist">Cardiologist</option>
+                <option value="Dermatologist">Dermatologist</option>
+                <option value="Pediatrician">Pediatrician</option>
+                <option value="Neurologist">Neurologist</option>
+            </select>
+            <button type="submit" class="btn btn-primary btn-lg" style="flex: 0 0 auto;">Search</button>
+        </form>
+    </div>
+</div>
+
+<div class="main-content">
+    <h2 style="text-align: center; margin-bottom: 2rem; color: var(--text-main);">Why Choose MedBook?</h2>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; text-align: center;">
+        <div class="container-box">
+            <h3 style="color: var(--primary-color);">Instant Booking</h3>
+            <p>Book confirmed appointments instantly without waiting in queues.</p>
+        </div>
+        <div class="container-box">
+            <h3 style="color: var(--primary-color);">Top Doctors</h3>
+            <p>Access to thousands of experienced specialist doctors.</p>
+        </div>
+        <div class="container-box">
+            <h3 style="color: var(--primary-color);">24/7 Support</h3>
+            <p>We are available round the clock to help you with your health needs.</p>
+        </div>
+    </div>
+    {% endblock %}

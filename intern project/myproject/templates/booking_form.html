@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Appointment - MedBook{% endblock %}
+
+{% block content %}
+<div class="glass-container" style="max-width: 600px; margin-top: 4rem;">
+    <h2 style="color: var(--primary-color); margin-bottom: 2rem; text-align: center;">Book Appointment</h2>
+
+    <div style="margin-bottom: 2rem; text-align: center;">
+        <h3>Dr. {{ doctor.name }}</h3>
+        <p style="color: #666;">{{ doctor.specialization }}</p>
+        <p style="color: #666;">Hospital: {{ doctor.hospital.name }}</p>
+    </div>
+
+    {% if messages %}
+    <div style="margin-bottom: 1rem;">
+        {% for message in messages %}
+        <div style="padding: 0.8rem; border-radius: 8px; font-size: 0.9rem; background: #fee2e2; color: #b91c1c;">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Select Date</label>
+            <input type="date" name="date" required style="width: 100%; box-sizing: border-box;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Select Time Slot</label>
+            <div style="margin-bottom: 0.5rem; font-size: 0.9rem; color: #666;">Morning</div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                {% for slot in morning_slots %}
+                <label style="cursor: pointer;">
+                    <input type="radio" name="time_slot" value="{{ slot }}" required>
+                    <span
+                        style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.8); border: 1px solid #ddd; border-radius: 99px; font-size: 0.9rem;">{{
+                        slot }}</span>
+                </label>
+                {% endfor %}
+            </div>
+
+            <div style="margin-bottom: 0.5rem; font-size: 0.9rem; color: #666;">Evening</div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                {% for slot in evening_slots %}
+                <label style="cursor: pointer;">
+                    <input type="radio" name="time_slot" value="{{ slot }}" required>
+                    <span
+                        style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.8); border: 1px solid #ddd; border-radius: 99px; font-size: 0.9rem;">{{
+                        slot }}</span>
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%;">Confirm Booking</button>
+    </form>
+</div>
+{% endblock %}

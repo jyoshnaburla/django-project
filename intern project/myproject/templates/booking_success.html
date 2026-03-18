@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking Confirmed - MedBook{% endblock %}
+
+{% block content %}
+<div class="glass-container" style="max-width: 500px; margin-top: 5rem; text-align: center;">
+    <div
+        style="width: 60px; height: 60px; background: #dcfce7; color: #15803d; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.5rem;">
+        ✓
+    </div>
+
+    <h2 style="color: var(--primary-color); margin-bottom: 1rem;">Booking Confirmed!</h2>
+    <p style="margin-bottom: 2rem; color: #666;">Your appointment has been successfully scheduled.</p>
+
+    <div
+        style="background: rgba(255,255,255,0.6); padding: 1.5rem; border-radius: 12px; text-align: left; margin-bottom: 2rem;">
+        <p style="margin: 0.5rem 0;"><strong>Doctor:</strong> Dr. {{ appointment.doctor.name }}</p>
+        <p style="margin: 0.5rem 0;"><strong>Date:</strong> {{ appointment.date }}</p>
+        <p style="margin: 0.5rem 0;"><strong>Time:</strong> {{ appointment.time_slot }}</p>
+        <p style="margin: 0.5rem 0;"><strong>Appointment ID:</strong> #{{ appointment.id }}</p>
+    </div>
+
+    <div style="display: flex; gap: 1rem; justify-content: center;">
+        <a href="{% url 'profile' %}" class="btn">View My Appointments</a>
+        <a href="{% url 'home' %}" class="btn"
+            style="background: white; color: var(--primary-color); border: 1px solid var(--primary-color);">Back to
+            Home</a>
+    </div>
+</div>
+{% endblock %}

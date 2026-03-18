@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+
+{% block title %}Find a Doctor - MedBook{% endblock %}
+
+{% block content %}
+{% load static %}
+<div class="page-banner" style="position: relative; padding: 0; overflow: hidden; height: auto; background: none;">
+    <img src="{% static 'images/Doctors.jpeg' %}" alt="Doctors" style="width: 100%; height: auto; display: block;">
+    <div
+        style="position: absolute; top: 80%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white; width: 100%; background: rgba(0, 0, 0, 0.4); padding: 1rem;">
+        <h1 style="font-size: 2.5rem; font-weight: 700; margin: 0;">Find a Specialist</h1>
+        <p style="font-size: 1.1rem; opacity: 0.9; margin-top: 0.5rem;">Connect with top medical professionals</p>
+    </div>
+</div>
+
+<div class="container-box">
+    <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">Search Doctors</h2>
+
+    <form method="get" style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+        <input type="text" name="q" placeholder="Search by doctor name..." value="{{ request.GET.q|default:'' }}"
+            style="flex: 1;">
+
+        <select name="specialization" style="flex: 0 0 200px;">
+            <option value="">All Specializations</option>
+            {% for spec in specializations %}
+            <option value="{{ spec }}" {% if selected_spec == spec %}selected{% endif %}>
+                {{ spec }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn btn-primary" style="width: auto;">
+            Search
+        </button>
+    </form>
+</div>
+
+<div class="card-grid">
+    {% for doctor in doctors %}
+    <div class="doctor-card">
+        <div class="doctor-img">
+            <!-- Placeholder for Doctor Image -->
+            <span>Dr</span>
+        </div>
+
+        <div class="doctor-info">
+            <h3 class="doctor-name">Dr. {{ doctor.name }}</h3>
+            <div class="doctor-spec">{{ doctor.specialization }}</div>
+            <div class="doctor-meta">
+                {{ doctor.qualification }} - {{ doctor.experience }} Years Exp
+            </div>
+            <div class="doctor-meta">
+                <strong>{{ doctor.hospital.name }}</strong>
+            </div>
+            <div class="doctor-meta" style="color: var(--text-main); font-weight: 600;">
+                Fee: ${{ doctor.consultation_fee }}
+            </div>
+
+            <div class="doctor-actions">
+                <a href="{% url 'doctor_detail' doctor.id %}" class="btn btn-primary">
+                    Book Appointment
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="container-box" style="grid-column: 1/-1; text-align: center;">
+        <p>No doctors found matching your criteria.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
